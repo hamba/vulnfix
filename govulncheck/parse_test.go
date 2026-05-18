@@ -26,13 +26,13 @@ func TestParse_ParsesFixes(t *testing.T) {
 			name:    "stdlib vulnerability",
 			file:    "testdata/stdlib.json",
 			wantMod: "stdlib",
-			wantVer: "go1.22.3",
+			wantVer: "v1.22.3",
 		},
 		{
 			name:    "toolchain vulnerability",
 			file:    "testdata/toolchain.json",
 			wantMod: "toolchain",
-			wantVer: "go1.23.0",
+			wantVer: "v1.23.0",
 		},
 		{
 			name:    "multiple vulnerabilities picks highest fixed version per module",
