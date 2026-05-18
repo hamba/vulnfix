@@ -7,7 +7,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"strings"
 
 	"golang.org/x/mod/semver"
 )
@@ -105,12 +104,6 @@ func hasOSV(osvs []OSV, id string) bool {
 		}
 	}
 	return false
-}
-
-func normalizeVersion(v string) string {
-	v = strings.TrimPrefix(v, "v")
-	v = strings.TrimPrefix(v, "go")
-	return v
 }
 
 // These types mirror the internal message protocol of golang.org/x/vuln,
