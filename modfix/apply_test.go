@@ -21,8 +21,8 @@ func TestApply(t *testing.T) {
 	copyDir(t, "testdata/apply", tmpDir)
 
 	fixes := map[string]string{
-		"stdlib":           "go1.22.3",
-		"toolchain":        "go1.23.0",
+		"stdlib":           "v1.22.3",
+		"toolchain":        "v1.23.0",
 		"golang.org/x/mod": "v0.8.0",
 	}
 

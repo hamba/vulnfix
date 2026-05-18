@@ -47,8 +47,7 @@ type Fix struct {
 // Parse reads govulncheck -json output from r and returns a map of module path
 // to Fix. Only finding messages are considered; modules whose vulnerable
 // symbols are never called are not included. The Fix.Version field uses the
-// module's native version prefix: "v1.2.3" for regular modules, "go1.x.y"
-// for stdlib and toolchain.
+// module's native version prefix: "v1.2.3".
 func Parse(r io.Reader) (map[string]Fix, error) {
 	dec := json.NewDecoder(r)
 
@@ -76,7 +75,7 @@ func Parse(r io.Reader) (map[string]Fix, error) {
 		ver := msg.Finding.FixedVersion
 
 		f := fixes[mod]
-		if f.Version == "" || semver.Compare("v"+normalizeVersion(ver), "v"+normalizeVersion(f.Version)) > 0 {
+		if f.Version == "" || semver.Compare(ver, f.Version) > 0 {
 			f.Version = ver
 		}
 

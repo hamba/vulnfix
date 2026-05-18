@@ -8,6 +8,8 @@ import (
 	"os"
 	"os/exec"
 	"strings"
+
+	"github.com/hamba/vulnfix/govulncheck"
 )
 
 // Apply upgrades the modules in fixes to their fixed versions in dir.
@@ -28,12 +30,12 @@ func Apply(ctx context.Context, dir string, fixes map[string]string) error {
 
 func moduleArg(mod, ver string) string {
 	switch mod {
-	case "stdlib":
+	case govulncheck.GoStdModulePath:
 		// ver is "go1.22.3"; "go get go@1.22.3" updates the go directive in go.mod.
-		return "go@" + strings.TrimPrefix(ver, "go")
-	case "toolchain":
+		return "go@" + strings.TrimPrefix(ver, "v")
+	case govulncheck.GoToolchainPath:
 		// ver is "go1.23.0"; "go get toolchain@go1.23.0" updates the toolchain directive.
-		return "toolchain@" + ver
+		return "toolchain@go" + strings.TrimPrefix(ver, "v")
 	default:
 		return mod + "@" + ver
 	}
