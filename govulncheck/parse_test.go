@@ -89,6 +89,19 @@ func TestParse_MultipleVulnerabilities(t *testing.T) {
 	assert.Equal(t, "GO-2024-0005", fixes["example.com/bar"].OSVs[0].ID)
 }
 
+func TestParse_HandlesNoFix(t *testing.T) {
+	t.Parallel()
+
+	f, err := os.Open("testdata/module-no-fix.json")
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = f.Close() })
+
+	fixes, err := govulncheck.Parse(f)
+
+	require.NoError(t, err)
+	assert.Empty(t, fixes)
+}
+
 func TestParse_OSVMetadata(t *testing.T) {
 	t.Parallel()
 

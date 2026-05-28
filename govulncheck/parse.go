@@ -47,6 +47,8 @@ type Fix struct {
 // to Fix. Only finding messages are considered; modules whose vulnerable
 // symbols are never called are not included. The Fix.Version field uses the
 // module's native version prefix: "v1.2.3".
+//
+//nolint:cyclop
 func Parse(r io.Reader) (map[string]Fix, error) {
 	dec := json.NewDecoder(r)
 
@@ -66,7 +68,7 @@ func Parse(r io.Reader) (map[string]Fix, error) {
 			osvs[msg.OSV.ID] = msg.OSV
 		}
 
-		if msg.Finding == nil || len(msg.Finding.Trace) == 0 {
+		if msg.Finding == nil || msg.Finding.FixedVersion == "" || len(msg.Finding.Trace) == 0 {
 			continue
 		}
 
