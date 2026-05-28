@@ -47,6 +47,8 @@ type Fix struct {
 // to Fix. Only finding messages are considered; modules whose vulnerable
 // symbols are never called are not included. The Fix.Version field uses the
 // module's native version prefix: "v1.2.3".
+//
+//nolint:cyclop
 func Parse(r io.Reader) (map[string]Fix, error) {
 	dec := json.NewDecoder(r)
 
