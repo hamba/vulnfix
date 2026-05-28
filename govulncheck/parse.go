@@ -66,7 +66,7 @@ func Parse(r io.Reader) (map[string]Fix, error) {
 			osvs[msg.OSV.ID] = msg.OSV
 		}
 
-		if msg.Finding == nil || len(msg.Finding.Trace) == 0 {
+		if msg.Finding == nil || msg.Finding.FixedVersion == "" || len(msg.Finding.Trace) == 0 {
 			continue
 		}
 
